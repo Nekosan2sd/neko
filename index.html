@@ -6,6 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>StudyNote — オンライン学習ポータル</title>
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%232563eb%27/%3E%3Cpath d=%27M7 10.5C7 9.7 7.7 9 8.5 9H14c1.1 0 2 .9 2 2v12c0-.8-.9-1.5-2-1.5H8.5C7.7 21.5 7 20.8 7 20V10.5zM25 10.5C25 9.7 24.3 9 23.5 9H18c-1.1 0-2 .9-2 2v12c0-.8.9-1.5 2-1.5h5.5c.8 0 1.5-.7 1.5-1.5V10.5z%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
@@ -76,19 +77,22 @@
 
   <!-- ==================== 1. CAMOUFLAGE STUDY PORTAL ==================== -->
   <div id="study-view" class="h-full w-full overflow-y-auto bg-slate-50 text-slate-800 safe-top safe-bottom">
-    <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-6 h-14 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shadow-sm">
+    <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shadow-sm shrink-0">
           <i data-lucide="book-open" class="w-4 h-4"></i>
         </div>
-        <div>
+        <div class="min-w-0">
           <span class="font-bold text-base tracking-tight text-slate-900">StudyNote</span>
           <span class="hidden sm:inline text-xs text-slate-500 ml-2">中学・高校 基礎学習ポータル</span>
         </div>
       </div>
-      <div class="flex items-center gap-2">
-        <span id="study-goal-badge" class="hidden md:inline-flex items-center gap-1 text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
-          <i data-lucide="calendar" class="w-3.5 h-3.5"></i>今日の学習目標: 45分
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="study-date-badge" class="hidden md:inline-flex items-center gap-1 text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
+          <i data-lucide="calendar" class="w-3.5 h-3.5"></i><span id="study-today-text">今日の学習目標: 45分</span>
+        </span>
+        <span class="hidden sm:inline-flex items-center gap-1 text-xs text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full font-semibold">
+          <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-500"></i>6日連続
         </span>
         <button id="study-login-open-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
           <i data-lucide="log-in" class="w-3.5 h-3.5"></i>ログイン
@@ -97,20 +101,23 @@
     </header>
 
     <main class="max-w-5xl mx-auto p-4 sm:p-6 space-y-5">
-      <!-- Top Grid: Pomodoro Timer & Progress -->
+      <!-- Top Grid: Pomodoro Timer & Weekly Progress -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <section class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
               <i data-lucide="timer" class="w-4 h-4 text-blue-600"></i>集中ポモドーロタイマー
             </h2>
             <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg text-[11px] font-semibold">
-              <button id="study-mode-work" type="button" class="px-2.5 py-1 rounded-md bg-white text-blue-700 shadow-xs transition">集中 25分</button>
+              <button id="study-mode-work" type="button" class="px-2.5 py-1 rounded-md bg-white text-blue-700 shadow-sm transition">集中 25分</button>
               <button id="study-mode-break" type="button" class="px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-700 transition">休憩 5分</button>
             </div>
           </div>
           <div class="flex flex-col sm:flex-row items-center justify-between gap-4 py-2">
-            <div id="study-timer-display" class="text-4xl sm:text-5xl font-mono font-bold text-slate-900 tracking-wider">25:00</div>
+            <div>
+              <div id="study-timer-display" class="text-4xl sm:text-5xl font-mono font-bold text-slate-900 tracking-wider">25:00</div>
+              <div class="text-[11px] text-slate-400 mt-1">本日の累計集中時間: <span id="study-elapsed-min" class="font-semibold text-slate-600">18</span> / 45分</div>
+            </div>
             <div class="flex items-center gap-2">
               <button id="study-timer-toggle" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">開始</button>
               <button id="study-timer-reset" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">リセット</button>
@@ -125,71 +132,124 @@
             </h2>
             <div class="space-y-2.5 text-xs">
               <div>
-                <div class="flex justify-between mb-1"><span class="text-slate-600">英単語ドリル</span><span id="study-vocab-pct" class="font-semibold text-slate-800">40%</span></div>
-                <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div id="study-vocab-bar" class="h-full bg-blue-500 transition-all duration-300" style="width:40%"></div></div>
+                <div class="flex justify-between mb-1"><span class="text-slate-600">英単語ドリル</span><span id="study-vocab-pct" class="font-semibold text-slate-800">25%</span></div>
+                <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div id="study-vocab-bar" class="h-full bg-blue-500 transition-all duration-300" style="width:25%"></div></div>
               </div>
               <div>
-                <div class="flex justify-between mb-1"><span class="text-slate-600">数学I・A 公式演習</span><span class="font-semibold text-slate-800">68%</span></div>
-                <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-emerald-500 w-[68%]"></div></div>
+                <div class="flex justify-between mb-1"><span class="text-slate-600">確認テスト正答率</span><span id="study-quiz-pct" class="font-semibold text-slate-800">75%</span></div>
+                <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div id="study-quiz-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width:75%"></div></div>
               </div>
             </div>
           </div>
-          <p class="text-[11px] text-slate-400 mt-3">学習履歴を同期するには右上の「ログイン」を行ってください。</p>
+          <p class="text-[11px] text-slate-400 mt-3">学習履歴をクラウド同期するには右上の「ログイン」を行ってください。</p>
         </section>
       </div>
 
-      <!-- Subject Tabs -->
+      <!-- Subject Navigation Tabs -->
       <div class="flex items-center gap-1.5 overflow-x-auto pb-1" id="study-subject-tabs">
         <button type="button" data-study-tab="vocab" class="px-3.5 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-semibold shrink-0 transition">英単語カード</button>
-        <button type="button" data-study-tab="formulas" class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold shrink-0 transition">数学・物理公式</button>
-        <button type="button" data-study-tab="memo" class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold shrink-0 transition">学習メモ帳</button>
+        <button type="button" data-study-tab="quiz" class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold shrink-0 transition">4択確認テスト</button>
+        <button type="button" data-study-tab="formulas" class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold shrink-0 transition">公式・要点まとめ</button>
+        <button type="button" data-study-tab="memo" class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold shrink-0 transition">学習計画・メモ</button>
       </div>
 
-      <!-- Tab 1: Interactive English Vocab Card -->
+      <!-- Tab 1: Interactive English Vocab Flashcards -->
       <section id="study-panel-vocab" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <div class="flex items-center justify-between mb-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
             <i data-lucide="languages" class="w-4 h-4 text-indigo-600"></i>重要英単語フラッシュカード
-            <span id="study-vocab-counter" class="text-[11px] font-mono text-slate-400">1 / 8</span>
+            <span id="study-vocab-counter" class="text-[11px] font-mono text-slate-400">1 / 12</span>
           </h2>
           <div class="flex items-center gap-2">
+            <button id="study-vocab-shuffle-btn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition">シャッフル</button>
             <button id="study-vocab-master-btn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition">覚えた</button>
             <button id="study-next-card-btn" type="button" class="text-xs font-semibold text-blue-600 hover:text-blue-700">次の単語 →</button>
           </div>
         </div>
         <div id="study-vocab-card" class="rounded-xl bg-slate-50 border border-slate-200 p-6 text-center cursor-pointer hover:bg-blue-50/40 transition">
-          <div id="study-vocab-word" class="text-2xl font-bold text-slate-900">contribute</div>
-          <div id="study-vocab-meaning" class="text-sm text-slate-500 mt-2">タップして意味を表示</div>
+          <span id="study-vocab-pos" class="inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 mb-2">動詞</span>
+          <div id="study-vocab-word" class="text-2xl sm:text-3xl font-bold text-slate-900">contribute</div>
+          <div id="study-vocab-meaning" class="text-sm text-slate-500 mt-2">タップして意味・例文を表示</div>
+          <div id="study-vocab-example" class="hidden text-xs text-slate-500 mt-2 pt-2 border-t border-slate-200/80 italic"></div>
         </div>
       </section>
 
-      <!-- Tab 2: Math & Science Quick Reference -->
-      <section id="study-panel-formulas" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-800 mb-2">数学：二次方程式の解の公式</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">ax² + bx + c = 0 (a ≠ 0) の解は、判別式 D = b² - 4ac を用いて x = (-b ± √D) / 2a と表されます。D &gt; 0 のとき異なる2つの実数解をもちます。</p>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-800 mb-2">物理：等加速度直線運動</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">初速度 v₀、加速度 a、時間 t のとき、速度 v = v₀ + at、変位 x = v₀t + ½at²、また時間を消去した式 v² - v₀² = 2ax が成り立ちます。</p>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-800 mb-2">数学：正弦定理・余弦定理</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">外接円の半径を R とすると a/sinA = b/sinB = c/sinC = 2R。余弦定理は a² = b² + c² - 2bc cosA です。</p>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-800 mb-2">化学：気体の状態方程式</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">圧力 P [Pa]、体積 V [L]、物質量 n [mol]、気体定数 R = 8.31×10³、絶対温度 T [K] について PV = nRT が成り立ちます。</p>
-        </div>
-      </section>
-
-      <!-- Tab 3: Study Scratchpad -->
-      <section id="study-panel-memo" class="hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
+      <!-- Tab 2: Interactive 4-Choice Mini Quiz -->
+      <section id="study-panel-quiz" class="hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-bold text-slate-800">今日の学習メモ（自動保存）</h3>
-          <span id="study-memo-status" class="text-[11px] text-slate-400">ローカル保存済み</span>
+          <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+            <i data-lucide="check-square" class="w-4 h-4 text-blue-600"></i>基礎4択確認テスト
+            <span id="study-quiz-subject" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">数学</span>
+          </h2>
+          <span id="study-quiz-score" class="text-xs font-mono text-slate-500">正答: 0 / 0</span>
         </div>
-        <textarea id="study-memo-input" rows="5" placeholder="授業のまとめや解けなかった問題番号などをメモ..." class="w-full rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 p-3 text-slate-800 outline-none resize-y select-text"></textarea>
+        <div id="study-quiz-question" class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed"></div>
+        <div id="study-quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <div id="study-quiz-feedback" class="hidden rounded-xl p-3 text-xs leading-relaxed"></div>
+        <div class="flex justify-end">
+          <button id="study-quiz-next-btn" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">次の問題へ →</button>
+        </div>
+      </section>
+
+      <!-- Tab 3: Filterable Formulas & Key Points -->
+      <section id="study-panel-formulas" class="hidden space-y-3">
+        <div class="flex items-center gap-1.5 flex-wrap" id="study-formula-filters">
+          <button type="button" data-fsub="all" class="px-3 py-1 rounded-lg bg-slate-800 text-white text-xs font-semibold">すべて</button>
+          <button type="button" data-fsub="math" class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-slate-600 text-xs font-semibold">数学</button>
+          <button type="button" data-fsub="science" class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-slate-600 text-xs font-semibold">物理・化学</button>
+          <button type="button" data-fsub="history" class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-slate-600 text-xs font-semibold">歴史・地理</button>
+        </div>
+        <div id="study-formula-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div data-fcard="math" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <span class="text-[10px] font-bold text-blue-600 uppercase">数学 I・A</span>
+            <h3 class="text-sm font-bold text-slate-800 mt-0.5 mb-2">二次方程式の解の公式</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">ax² + bx + c = 0 (a ≠ 0) の解は、判別式 D = b² - 4ac を用いて x = (-b ± √D) / 2a と表されます。D &gt; 0 のとき異なる2つの実数解をもちます。</p>
+          </div>
+          <div data-fcard="math" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <span class="text-[10px] font-bold text-blue-600 uppercase">数学 I・A</span>
+            <h3 class="text-sm font-bold text-slate-800 mt-0.5 mb-2">正弦定理・余弦定理</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">外接円の半径を R とすると a/sinA = b/sinB = c/sinC = 2R。余弦定理は a² = b² + c² - 2bc cosA です。</p>
+          </div>
+          <div data-fcard="science" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <span class="text-[10px] font-bold text-emerald-600 uppercase">物理基礎</span>
+            <h3 class="text-sm font-bold text-slate-800 mt-0.5 mb-2">等加速度直線運動</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">初速度 v₀、加速度 a、時間 t のとき、速度 v = v₀ + at、変位 x = v₀t + ½at²、また時間を消去した式 v² - v₀² = 2ax が成り立ちます。</p>
+          </div>
+          <div data-fcard="science" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <span class="text-[10px] font-bold text-emerald-600 uppercase">化学</span>
+            <h3 class="text-sm font-bold text-slate-800 mt-0.5 mb-2">気体の状態方程式</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">圧力 P [Pa]、体積 V [L]、物質量 n [mol]、気体定数 R = 8.31×10³、絶対温度 T [K] について PV = nRT が成り立ちます。</p>
+          </div>
+          <div data-fcard="history" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <span class="text-[10px] font-bold text-amber-600 uppercase">日本史</span>
+            <h3 class="text-sm font-bold text-slate-800 mt-0.5 mb-2">江戸時代の三大改革</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">享保の改革（徳川吉宗・目安箱・公事方御定書）、寛政の改革（松平定信・棄捐令）、天保の改革（水野忠邦・株仲間解散）の順で押さえましょう。</p>
+          </div>
+          <div data-fcard="history" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <span class="text-[10px] font-bold text-amber-600 uppercase">世界史</span>
+            <h3 class="text-sm font-bold text-slate-800 mt-0.5 mb-2">産業革命と市民革命</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">18世紀後半のイギリスで綿織物工業と蒸気機関（ワット改良）を中心に産業革命が進行。同時期にアメリカ独立革命（1776年）やフランス革命（1789年）が起こりました。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Study ToDo Checklist + Auto-Saved Memo -->
+      <section id="study-panel-memo" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2"><i data-lucide="list-checks" class="w-4 h-4 text-blue-600"></i>今日の学習タスク</h3>
+          <form id="study-todo-form" class="flex gap-2">
+            <input id="study-todo-input" type="text" maxlength="50" placeholder="例: 数学ワーク P.42〜45" class="flex-1 bg-slate-50 border border-slate-200 focus:border-blue-500 rounded-xl px-3 py-1.5 text-slate-800 outline-none select-text" />
+            <button type="submit" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shrink-0">追加</button>
+          </form>
+          <div id="study-todo-list" class="space-y-1.5 text-xs"></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-800">今日の学習メモ（自動保存）</h3>
+            <span id="study-memo-status" class="text-[11px] text-slate-400">ローカル保存済み</span>
+          </div>
+          <textarea id="study-memo-input" rows="6" placeholder="授業のまとめや解けなかった問題番号などをメモ..." class="w-full rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 p-3 text-slate-800 outline-none resize-y select-text"></textarea>
+        </div>
       </section>
     </main>
   </div>
@@ -869,15 +929,31 @@
         catch (_) { return false; }
       })();
 
+      const FAVICON_STUDY = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M7 10.5C7 9.7 7.7 9 8.5 9H14c1.1 0 2 .9 2 2v12c0-.8-.9-1.5-2-1.5H8.5C7.7 21.5 7 20.8 7 20V10.5zM25 10.5C25 9.7 24.3 9 23.5 9H18c-1.1 0-2 .9-2 2v12c0-.8.9-1.5 2-1.5h5.5c.8 0 1.5-.7 1.5-1.5V10.5z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E";
+      const FAVICON_NYSCORD = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235865f2'/%3E%3Cpath d='M13 22L17 8L28 17.5C30.6 17 33.4 17 36 17.5L47 8L51 22C55 27 57 35 55 44C51 48 45.5 50 40.5 51L38 46.5C34 47.5 30 47.5 26 46.5L23.5 51C18.5 50 13 48 9 44C7 35 9 27 13 22Z' fill='white'/%3E%3Ccircle cx='24' cy='34' r='4' fill='%235865f2'/%3E%3Ccircle cx='40' cy='34' r='4' fill='%235865f2'/%3E%3C/svg%3E";
+
       const STUDY_VOCAB = [
-        { w: 'contribute', m: '貢献する・寄付する (動詞)' },
-        { w: 'inevitable', m: '避けられない・必然的な (形容詞)' },
-        { w: 'perspective', m: '観点・見通し・遠近法 (名詞)' },
-        { w: 'sustainable', m: '持続可能な (形容詞)' },
-        { w: 'significant', m: '重要な・かなりの (形容詞)' },
-        { w: 'accomplish', m: '成し遂げる・達成する (動詞)' },
-        { w: 'fundamental', m: '基本的な・根本的な (形容詞)' },
-        { w: 'distinguish', m: '区別する・見分ける (動詞)' }
+        { w: 'contribute', pos: '動詞', m: '貢献する・寄付する', ex: 'Everyone can contribute to protecting the environment.' },
+        { w: 'inevitable', pos: '形容詞', m: '避けられない・必然的な', ex: 'Change is an inevitable part of growing up.' },
+        { w: 'perspective', pos: '名詞', m: '観点・見通し・遠近法', ex: 'Try to look at the problem from a different perspective.' },
+        { w: 'sustainable', pos: '形容詞', m: '持続可能な', ex: 'We need sustainable energy sources for the future.' },
+        { w: 'significant', pos: '形容詞', m: '重要な・かなりの', ex: 'There was a significant improvement in her score.' },
+        { w: 'accomplish', pos: '動詞', m: '成し遂げる・達成する', ex: 'She accomplished her goal through daily practice.' },
+        { w: 'fundamental', pos: '形容詞', m: '基本的な・根本的な', ex: 'Reading is a fundamental skill for all subjects.' },
+        { w: 'distinguish', pos: '動詞', m: '区別する・見分ける', ex: 'It is important to distinguish facts from opinions.' },
+        { w: 'emphasize', pos: '動詞', m: '強調する・重視する', ex: 'The teacher emphasized the importance of sleep.' },
+        { w: 'relevant', pos: '形容詞', m: '関連のある・適切な', ex: 'Please include only relevant information in your report.' },
+        { w: 'alternative', pos: '名詞/形容詞', m: '代替案・代わりの', ex: 'Cycling is a healthy alternative to driving.' },
+        { w: 'phenomenon', pos: '名詞', m: '現象・事象', ex: 'A solar eclipse is a rare natural phenomenon.' }
+      ];
+
+      const STUDY_QUIZ = [
+        { sub: '数学', q: '二次方程式 x² - 5x + 6 = 0 の2つの解の和はいくつですか？', opts: ['5', '-5', '6', '-6'], ans: 0, exp: '因数分解すると (x-2)(x-3)=0 より解は2と3。和は 2+3=5（解と係数の関係 -b/a = 5）です。' },
+        { sub: '英語', q: '「〜を延期する」という意味の熟語として正しいものはどれですか？', opts: ['put off', 'put on', 'turn down', 'look after'], ans: 0, exp: 'put off は「延期する（postpone）」の意味です。put on は「着る」、turn down は「断る」です。' },
+        { sub: '物理', q: '初速度 0 m/s、加速度 2.0 m/s² で 4.0 秒間進んだ物体の移動距離は？', opts: ['8.0 m', '16.0 m', '24.0 m', '32.0 m'], ans: 1, exp: 'x = v₀t + ½at² に代入すると x = 0 + ½ × 2.0 × 4.0² = 16.0 m となります。' },
+        { sub: '化学', q: '標準状態（0℃, 1.013×10⁵ Pa）で気体 1 mol が占める体積は約何 L ですか？', opts: ['11.2 L', '22.4 L', '24.0 L', '44.8 L'], ans: 1, exp: 'アボガドロの法則により、標準状態における理想気体 1 mol の体積は約 22.4 L です。' },
+        { sub: '日本史', q: '享保の改革を行い「目安箱」を設置した江戸幕府の第8代将軍は誰ですか？', opts: ['徳川綱吉', '徳川吉宗', '徳川家斉', '徳川慶喜'], ans: 1, exp: '徳川吉宗は享保の改革で目安箱の設置、上米の制、公事方御定書の制定を行いました。' },
+        { sub: '英語', q: '空欄に入る適切な語は？ "I have lived in Kobe ___ five years."', opts: ['since', 'for', 'during', 'from'], ans: 1, exp: '期間の長さを表す five years の前には前置詞 for を用います（since は起点）。' }
       ];
 
       // ==================== STATE ====================
@@ -902,9 +978,19 @@
         studySec: 25 * 60,
         studyRunning: false,
         studyTimerId: null,
+        studyElapsedSec: 18 * 60,
         vocabIdx: 0,
         vocabRevealed: false,
         masteredVocab: new Set([0, 1, 2]),
+        quizIdx: 0,
+        quizAnswered: false,
+        quizTotal: 4,
+        quizCorrect: 3,
+        studyTodos: [
+          { id: 't1', text: '英単語フラッシュカード 10語復習', done: true },
+          { id: 't2', text: '数学I 二次関数の演習プリント', done: false },
+          { id: 't3', text: '理科 小テスト範囲の公式確認', done: false }
+        ],
         camoAutoMute: true,
 
         // Dual-Channel P2P Mesh & All-Network Resilience
@@ -984,13 +1070,22 @@
         studyLoginModal: $('study-login-modal'), studyLoginClose: $('study-login-close'),
         studyLoginForm: $('study-login-form'), studyLoginId: $('study-login-id'),
         studyLoginError: $('study-login-error'), studyLoginSubmit: $('study-login-submit'),
+        dynamicFavicon: $('dynamic-favicon'), studyTodayText: $('study-today-text'), studyElapsedMin: $('study-elapsed-min'),
         studyModeWork: $('study-mode-work'), studyModeBreak: $('study-mode-break'),
         studyTimerDisplay: $('study-timer-display'), studyTimerToggle: $('study-timer-toggle'), studyTimerReset: $('study-timer-reset'),
         studyVocabPct: $('study-vocab-pct'), studyVocabBar: $('study-vocab-bar'),
+        studyQuizPct: $('study-quiz-pct'), studyQuizBar: $('study-quiz-bar'),
         studySubjectTabs: $('study-subject-tabs'), studyPanelVocab: $('study-panel-vocab'),
-        studyPanelFormulas: $('study-panel-formulas'), studyPanelMemo: $('study-panel-memo'),
-        studyVocabCard: $('study-vocab-card'), studyVocabWord: $('study-vocab-word'), studyVocabMeaning: $('study-vocab-meaning'),
-        studyVocabCounter: $('study-vocab-counter'), studyVocabMasterBtn: $('study-vocab-master-btn'), studyNextCardBtn: $('study-next-card-btn'),
+        studyPanelQuiz: $('study-panel-quiz'), studyPanelFormulas: $('study-panel-formulas'), studyPanelMemo: $('study-panel-memo'),
+        studyVocabCard: $('study-vocab-card'), studyVocabPos: $('study-vocab-pos'), studyVocabWord: $('study-vocab-word'),
+        studyVocabMeaning: $('study-vocab-meaning'), studyVocabExample: $('study-vocab-example'),
+        studyVocabCounter: $('study-vocab-counter'), studyVocabShuffleBtn: $('study-vocab-shuffle-btn'),
+        studyVocabMasterBtn: $('study-vocab-master-btn'), studyNextCardBtn: $('study-next-card-btn'),
+        studyQuizSubject: $('study-quiz-subject'), studyQuizScore: $('study-quiz-score'),
+        studyQuizQuestion: $('study-quiz-question'), studyQuizOptions: $('study-quiz-options'),
+        studyQuizFeedback: $('study-quiz-feedback'), studyQuizNextBtn: $('study-quiz-next-btn'),
+        studyFormulaFilters: $('study-formula-filters'), studyFormulaGrid: $('study-formula-grid'),
+        studyTodoForm: $('study-todo-form'), studyTodoInput: $('study-todo-input'), studyTodoList: $('study-todo-list'),
         studyMemoInput: $('study-memo-input'), studyMemoStatus: $('study-memo-status'),
 
         nyscordRoot: $('nyscord-root'), lobbyView: $('lobby-view'), roomView: $('room-view'),
@@ -1076,7 +1171,6 @@
       function showStudyCamouflage() {
         state.unlocked = false;
         stopMicTest();
-        // Auto-mute & silence all media if enabled so zero sound leaks in camouflage!
         if (state.camoAutoMute) {
           if (state.inVoiceCall) {
             state.voiceMuted = true;
@@ -1087,27 +1181,33 @@
           if (state.isRecording) stopVoiceRecording(false);
           els.messagesContainer.querySelectorAll('audio, video').forEach((el) => { try { el.pause(); } catch (_) {} });
         }
-        [els.audioModal, els.bgModal, els.profileModal, els.pollModal, els.sketchModal, els.lightboxModal].forEach((m) => m.classList.add('hidden'));
+        [els.audioModal, els.netModal, els.bgModal, els.profileModal, els.pollModal, els.sketchModal, els.lightboxModal].forEach((m) => m.classList.add('hidden'));
         els.nyscordRoot.classList.add('hidden');
         els.studyView.classList.remove('hidden');
         document.title = 'StudyNote — オンライン学習ポータル';
+        if (els.dynamicFavicon) els.dynamicFavicon.href = FAVICON_STUDY;
       }
 
       function unlockNyscordLobby() {
         state.unlocked = true;
+        els.studyLoginId.blur();
         els.studyLoginModal.classList.add('hidden');
         els.studyLoginId.value = '';
         els.studyLoginError.classList.add('hidden');
         els.studyView.classList.add('hidden');
         els.nyscordRoot.classList.remove('hidden');
         document.title = 'Nyscord — #7777';
+        if (els.dynamicFavicon) els.dynamicFavicon.href = FAVICON_NYSCORD;
+        syncViewportHeight();
         refreshIcons(els.nyscordRoot);
-        if (state.mode !== 'lobby') markVisibleMessagesAsRead();
+        if (state.mode !== 'lobby') {
+          markVisibleMessagesAsRead();
+          if (state.inVoiceCall && state.voiceMuted) showToast('Nyscordへ復帰しました（通話ミュート中）', 'info');
+        }
       }
 
       function handleStudyLoginSubmit(e) {
         if (e) e.preventDefault();
-        // Normalize full-width letters (e.g., ＮＥＫＯ on iPad JP keyboard) + ignore case & spaces
         const val = (els.studyLoginId.value || '').normalize('NFKC').trim().toLowerCase();
         if (val === 'neko') {
           unlockNyscordLobby();
@@ -1119,6 +1219,9 @@
       }
 
       function initStudyPortal() {
+        const now = new Date();
+        els.studyTodayText.textContent = `${now.getMonth() + 1}月${now.getDate()}日・目標45分`;
+
         els.studyLoginOpenBtn.addEventListener('click', () => {
           els.studyLoginError.classList.add('hidden');
           els.studyLoginModal.classList.remove('hidden');
@@ -1129,7 +1232,7 @@
         els.studyLoginModal.addEventListener('click', (e) => { if (e.target === els.studyLoginModal) els.studyLoginModal.classList.add('hidden'); });
         els.studyLoginForm.addEventListener('submit', handleStudyLoginSubmit);
 
-        // Subject Tabs
+        // Subject Tabs (4 tabs)
         els.studySubjectTabs.addEventListener('click', (e) => {
           const btn = e.target.closest('[data-study-tab]'); if (!btn) return;
           const tab = btn.getAttribute('data-study-tab');
@@ -1140,23 +1243,25 @@
               : 'px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold shrink-0 transition';
           });
           els.studyPanelVocab.classList.toggle('hidden', tab !== 'vocab');
+          els.studyPanelQuiz.classList.toggle('hidden', tab !== 'quiz');
           els.studyPanelFormulas.classList.toggle('hidden', tab !== 'formulas');
           els.studyPanelMemo.classList.toggle('hidden', tab !== 'memo');
         });
 
-        // Study Timer (Work 25m / Break 5m)
+        // Study Pomodoro Timer
         const renderTimer = () => {
           const m = Math.floor(state.studySec / 60).toString().padStart(2, '0');
           const s = (state.studySec % 60).toString().padStart(2, '0');
           els.studyTimerDisplay.textContent = `${m}:${s}`;
+          els.studyElapsedMin.textContent = String(Math.floor(state.studyElapsedSec / 60));
         };
         const setStudyMode = (mode) => {
           state.studyMode = mode;
           state.studyRunning = false; clearInterval(state.studyTimerId);
           state.studySec = mode === 'work' ? 25 * 60 : 5 * 60;
           els.studyTimerToggle.textContent = '開始';
-          els.studyModeWork.className = mode === 'work' ? 'px-2.5 py-1 rounded-md bg-white text-blue-700 shadow-xs transition' : 'px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-700 transition';
-          els.studyModeBreak.className = mode === 'break' ? 'px-2.5 py-1 rounded-md bg-white text-emerald-700 shadow-xs transition' : 'px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-700 transition';
+          els.studyModeWork.className = mode === 'work' ? 'px-2.5 py-1 rounded-md bg-white text-blue-700 shadow-sm transition' : 'px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-700 transition';
+          els.studyModeBreak.className = mode === 'break' ? 'px-2.5 py-1 rounded-md bg-white text-emerald-700 shadow-sm transition' : 'px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-700 transition';
           renderTimer();
         };
         els.studyModeWork.addEventListener('click', () => setStudyMode('work'));
@@ -1168,18 +1273,26 @@
           } else {
             state.studyRunning = true; els.studyTimerToggle.textContent = '一時停止';
             state.studyTimerId = setInterval(() => {
-              if (state.studySec > 0) { state.studySec--; renderTimer(); }
-              else { state.studyRunning = false; clearInterval(state.studyTimerId); els.studyTimerToggle.textContent = '開始'; }
+              if (state.studySec > 0) {
+                state.studySec--;
+                if (state.studyMode === 'work') state.studyElapsedSec++;
+                renderTimer();
+              } else {
+                state.studyRunning = false; clearInterval(state.studyTimerId); els.studyTimerToggle.textContent = '開始';
+              }
             }, 1000);
           }
         });
         els.studyTimerReset.addEventListener('click', () => setStudyMode(state.studyMode));
 
-        // Vocab Cards + Progress
+        // Vocab Flashcards
         const renderVocab = () => {
           const item = STUDY_VOCAB[state.vocabIdx];
+          els.studyVocabPos.textContent = item.pos;
           els.studyVocabWord.textContent = item.w;
-          els.studyVocabMeaning.textContent = state.vocabRevealed ? item.m : 'タップして意味を表示';
+          els.studyVocabMeaning.textContent = state.vocabRevealed ? item.m : 'タップして意味・例文を表示';
+          els.studyVocabExample.textContent = item.ex;
+          els.studyVocabExample.classList.toggle('hidden', !state.vocabRevealed);
           els.studyVocabCounter.textContent = `${state.vocabIdx + 1} / ${STUDY_VOCAB.length}`;
           const mastered = state.masteredVocab.has(state.vocabIdx);
           els.studyVocabMasterBtn.textContent = mastered ? '✓ 習得済み' : '覚えた';
@@ -1188,10 +1301,8 @@
           els.studyVocabBar.style.width = `${pct}%`;
         };
         els.studyVocabCard.addEventListener('click', () => { state.vocabRevealed = !state.vocabRevealed; renderVocab(); });
-        els.studyNextCardBtn.addEventListener('click', () => {
-          state.vocabIdx = (state.vocabIdx + 1) % STUDY_VOCAB.length;
-          state.vocabRevealed = false; renderVocab();
-        });
+        els.studyNextCardBtn.addEventListener('click', () => { state.vocabIdx = (state.vocabIdx + 1) % STUDY_VOCAB.length; state.vocabRevealed = false; renderVocab(); });
+        els.studyVocabShuffleBtn.addEventListener('click', () => { state.vocabIdx = Math.floor(Math.random() * STUDY_VOCAB.length); state.vocabRevealed = false; renderVocab(); });
         els.studyVocabMasterBtn.addEventListener('click', () => {
           if (state.masteredVocab.has(state.vocabIdx)) state.masteredVocab.delete(state.vocabIdx);
           else state.masteredVocab.add(state.vocabIdx);
@@ -1199,7 +1310,100 @@
         });
         renderVocab();
 
-        // Study Memo local save
+        // 4-Choice Mini Quiz
+        const renderQuiz = () => {
+          const q = STUDY_QUIZ[state.quizIdx];
+          state.quizAnswered = false;
+          els.studyQuizSubject.textContent = q.sub;
+          els.studyQuizQuestion.textContent = `Q${state.quizIdx + 1}. ${q.q}`;
+          els.studyQuizFeedback.classList.add('hidden');
+          const pct = state.quizTotal > 0 ? Math.round((state.quizCorrect / state.quizTotal) * 100) : 0;
+          els.studyQuizScore.textContent = `正答: ${state.quizCorrect} / ${state.quizTotal}`;
+          els.studyQuizPct.textContent = `${pct}%`;
+          els.studyQuizBar.style.width = `${pct}%`;
+          els.studyQuizOptions.innerHTML = q.opts.map((opt, idx) =>
+            `<button type="button" data-qopt="${idx}" class="text-left px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 text-xs font-medium text-slate-800 transition">${idx + 1}. ${escapeHtml(opt)}</button>`
+          ).join('');
+        };
+        els.studyQuizOptions.addEventListener('click', (e) => {
+          if (state.quizAnswered) return;
+          const btn = e.target.closest('[data-qopt]'); if (!btn) return;
+          const chosen = Number(btn.getAttribute('data-qopt'));
+          const q = STUDY_QUIZ[state.quizIdx];
+          state.quizAnswered = true;
+          state.quizTotal++;
+          const ok = chosen === q.ans;
+          if (ok) state.quizCorrect++;
+          els.studyQuizOptions.querySelectorAll('[data-qopt]').forEach((b) => {
+            const idx = Number(b.getAttribute('data-qopt'));
+            if (idx === q.ans) b.className = 'text-left px-3.5 py-2.5 rounded-xl border border-emerald-500 bg-emerald-50 text-xs font-semibold text-emerald-800';
+            else if (idx === chosen) b.className = 'text-left px-3.5 py-2.5 rounded-xl border border-rose-400 bg-rose-50 text-xs font-semibold text-rose-700';
+          });
+          els.studyQuizFeedback.className = `rounded-xl p-3 text-xs leading-relaxed ${ok ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200'}`;
+          els.studyQuizFeedback.textContent = `${ok ? '⭕ 正解！ ' : '❌ 不正解… '}${q.exp}`;
+          els.studyQuizFeedback.classList.remove('hidden');
+          const pct = Math.round((state.quizCorrect / state.quizTotal) * 100);
+          els.studyQuizScore.textContent = `正答: ${state.quizCorrect} / ${state.quizTotal}`;
+          els.studyQuizPct.textContent = `${pct}%`;
+          els.studyQuizBar.style.width = `${pct}%`;
+        });
+        els.studyQuizNextBtn.addEventListener('click', () => { state.quizIdx = (state.quizIdx + 1) % STUDY_QUIZ.length; renderQuiz(); });
+        renderQuiz();
+
+        // Formula Subject Filter
+        els.studyFormulaFilters.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-fsub]'); if (!btn) return;
+          const sub = btn.getAttribute('data-fsub');
+          els.studyFormulaFilters.querySelectorAll('[data-fsub]').forEach((b) => {
+            const active = b.getAttribute('data-fsub') === sub;
+            b.className = active ? 'px-3 py-1 rounded-lg bg-slate-800 text-white text-xs font-semibold' : 'px-3 py-1 rounded-lg bg-white border border-slate-200 text-slate-600 text-xs font-semibold';
+          });
+          els.studyFormulaGrid.querySelectorAll('[data-fcard]').forEach((card) => {
+            card.classList.toggle('hidden', sub !== 'all' && card.getAttribute('data-fcard') !== sub);
+          });
+        });
+
+        // Study ToDo Checklist
+        try {
+          const savedTodos = JSON.parse(localStorage.getItem('studynote_todos_v1') || 'null');
+          if (Array.isArray(savedTodos) && savedTodos.length > 0) state.studyTodos = savedTodos;
+        } catch (_) {}
+        const saveTodos = () => { try { localStorage.setItem('studynote_todos_v1', JSON.stringify(state.studyTodos)); } catch (_) {} };
+        const renderTodos = () => {
+          els.studyTodoList.innerHTML = state.studyTodos.map((t) => `
+            <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200">
+              <label class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer">
+                <input type="checkbox" data-todo-toggle="${escapeHtml(t.id)}" ${t.done ? 'checked' : ''} class="accent-blue-600 w-4 h-4 shrink-0" />
+                <span class="truncate ${t.done ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">${escapeHtml(t.text)}</span>
+              </label>
+              <button type="button" data-todo-del="${escapeHtml(t.id)}" class="p-1 rounded text-slate-400 hover:text-rose-500"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          `).join('');
+          refreshIcons(els.studyTodoList);
+        };
+        els.studyTodoForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const txt = (els.studyTodoInput.value || '').trim();
+          if (!txt) return;
+          state.studyTodos.unshift({ id: uid(), text: txt, done: false });
+          els.studyTodoInput.value = '';
+          saveTodos(); renderTodos();
+        });
+        els.studyTodoList.addEventListener('click', (e) => {
+          const del = e.target.closest('[data-todo-del]');
+          if (del) {
+            state.studyTodos = state.studyTodos.filter((t) => t.id !== del.getAttribute('data-todo-del'));
+            saveTodos(); renderTodos(); return;
+          }
+          const chk = e.target.closest('[data-todo-toggle]');
+          if (chk) {
+            const item = state.studyTodos.find((t) => t.id === chk.getAttribute('data-todo-toggle'));
+            if (item) { item.done = !item.done; saveTodos(); renderTodos(); }
+          }
+        });
+        renderTodos();
+
+        // Study Memo Auto-Save
         try { const savedMemo = localStorage.getItem('studynote_memo_v1'); if (savedMemo) els.studyMemoInput.value = savedMemo; } catch (_) {}
         els.studyMemoInput.addEventListener('input', () => {
           try { localStorage.setItem('studynote_memo_v1', els.studyMemoInput.value); els.studyMemoStatus.textContent = '保存済み'; } catch (_) {}
@@ -2011,7 +2215,7 @@
           addSystemMessage(`${member.name} がサーバーから退出しました`);
           if (state.isHost) broadcastPeerList();
           else if (wasHost) showToast('ホストが退出しました（メンバー間の直接P2P接続は維持中）', 'warn');
-          renderMembers(); renderVoiceParticipants(); updatePingBadge();
+          renderMembers(); renderVoiceParticipants(); updatePingBadge(); syncNetConfigUI();
         }
       }
 
@@ -2491,7 +2695,7 @@
               ${replyHtml}
               <div class="flex items-baseline gap-2 flex-wrap">
                 <span class="text-sm font-semibold ${m.isSelf ? 'text-[#949cf7]' : 'text-white'}">${escapeHtml(m.senderName)}</span>
-                ${isHostSender ? '<span class="px-1 py-0.2 rounded bg-[#5865f2] text-white text-[9px] font-bold uppercase">HOST</span>' : ''}
+                ${isHostSender ? '<span class="px-1 py-0.5 rounded bg-[#5865f2] text-white text-[9px] font-bold uppercase">HOST</span>' : ''}
                 <span class="text-[11px] text-[#80848e]">${formatTime(m.timestamp)}</span>
                 ${m.isSelf ? `<span data-read-badge title="${escapeHtml(readNames ? '既読: ' + readNames : '')}" class="${readCount > 0 ? '' : 'hidden'} text-[10px] text-[#00a8fc] font-medium"><i data-lucide="check-check" class="w-3 h-3 inline text-[#00a8fc]"></i> 既読 ${readCount}</span>` : ''}
               </div>
@@ -2530,6 +2734,7 @@
       // Single Delegated Click + Double-Click Quick React Handler
       els.messagesContainer.addEventListener('dblclick', (e) => {
         if (e.target.closest('button, a, input, video, audio')) return;
+        if (window.getSelection && String(window.getSelection()).trim().length > 0) return;
         const row = e.target.closest('[data-msg-id]');
         if (!row) return;
         const m = state.msgMap.get(row.getAttribute('data-msg-id'));
@@ -2870,12 +3075,15 @@
       // ==================== SKETCH PAD ====================
       function openSketchModal() {
         els.sketchModal.classList.remove('hidden');
-        const canvas = els.sketchCanvas, rect = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.max(320, Math.round(rect.width * dpr)); canvas.height = Math.max(240, Math.round(rect.height * dpr));
-        const ctx = canvas.getContext('2d', { willReadFrequently: true });
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#1e1f22'; ctx.fillRect(0, 0, rect.width, rect.height);
-        state.sketchHistory = [ctx.getImageData(0, 0, canvas.width, canvas.height)];
         refreshIcons(els.sketchModal);
+        requestAnimationFrame(() => {
+          const canvas = els.sketchCanvas, rect = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = Math.max(320, Math.round(rect.width)), h = Math.max(240, Math.round(rect.height));
+          canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#1e1f22'; ctx.fillRect(0, 0, w, h);
+          state.sketchHistory = [ctx.getImageData(0, 0, canvas.width, canvas.height)];
+        });
       }
       function bindSketchPad() {
         const canvas = els.sketchCanvas; let lastX = 0, lastY = 0;
@@ -3181,6 +3389,7 @@
         const btn = e.target.closest('[data-member-mention]'); if (!btn) return;
         const name = btn.getAttribute('data-member-mention');
         els.messageInput.value = (els.messageInput.value ? els.messageInput.value + ' ' : '') + `@${name} `;
+        if (window.innerWidth < 1280) { state.membersPanelOpen = false; syncMembersPanelUI(); }
         els.messageInput.focus();
       });
 
